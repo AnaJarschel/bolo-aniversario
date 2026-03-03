@@ -1,0 +1,186 @@
+body {
+  background: #f7a5bc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: 'Sacramento';
+}
+
+section {
+  width: 500px;
+  height: 500px;
+  background: white;
+  box-shadow: 0 0 10px rgba(233, 13, 141, 0.479);
+  border-radius: 300px;
+
+  display: flex;
+  justify-content: center; /* centraliza horizontal */
+  align-items: center;     /* centraliza vertical */
+  flex-direction: column; /* mantém tudo em coluna */
+}
+
+  .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.popup {
+  background: rgb(255, 255, 255);
+  padding: 30px;
+  border-radius: 16px;
+  text-align: center;
+  font-size: 18px;
+  color: #e95c84;
+  animation: fadeIn 0.6s ease;
+}
+
+.popup button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  border: none;
+  background: #e95c84;
+  color: white;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.popup button:hover {
+  opacity: 0.9;
+}
+
+
+@keyframes aparecer {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bolo {
+  position: relative;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: aparecer 1s ease forwards;
+}
+
+.andar {
+  background: linear-gradient(to bottom, #fad4a2, #ffb969);
+  border-radius: 20px 20px 0 0;
+  position: relative;
+  margin: 0 auto;
+}
+
+.andar.grande {
+  width: 260px;
+  height: 120px;
+}
+
+.andar.pequeno {
+  width: 180px;
+  height: 90px;
+}
+
+.cobertura1 {
+  width: 180px;
+  height: 45px;
+  background-image: url(cobertura.png);
+  background-size: cover;
+  background-position: center;
+  border-radius: 20px 20px 0 0;
+}
+
+.recheio1 {
+  width: 180px;
+  height: 10px;
+  background: radial-gradient(circle at top, #f5a4bb, #F487A5);
+  margin-top: 0px;
+}
+
+.cobertura2 {
+  width: 260px;
+  height: 60px;
+  background-image: url(cobertura.png);
+  background-size: cover;
+  background-position: center;
+  border-radius: 20px 20px 0 0;
+}
+
+.recheio2 {
+  width: 260px;
+  height: 10px;
+  background: radial-gradient(circle at top, #f5a4bb, #F487A5);
+  margin-top: 5px;
+}
+
+.velas {
+  position: absolute;
+  top: -33px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.vela {
+  width: 10px;
+  height: 35px;
+  background: #F49F87;
+  cursor: pointer;
+  position: relative;
+}
+
+.chama {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 18px;
+  background: linear-gradient(to bottom, #ffa600, rgb(255, 123, 0));
+  border-radius: 50%;
+  animation: fogo 0.6s infinite alternate;
+}
+
+@keyframes fogo {
+  from { transform: translateX(-50%) scale(1); }
+  to { transform: translateX(-50%) scale(1.2); }
+}
+
+.apagada .chama {
+  display: none;
+}
+
+/* PRATO */
+.prato {
+  width: 300px;
+  height: 15px;
+  background: linear-gradient(to bottom, #bedbdf, #acc2c5);
+  border-radius: 10px;
+}
+
+.mensagem-final {
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: aparecer 1.5s ease forwards;
+  color: #e95c84;
+}
+
+@keyframes aparecer {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
